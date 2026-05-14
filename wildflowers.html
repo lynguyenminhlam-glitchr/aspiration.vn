@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Wildflowers</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --ink: #1a1a18;
+      --paper: #f7f5f0;
+      --stone: #8a8a82;
+      --accent: #c9a96e;
+      --soft: #e8e4dc;
+      --white: #ffffff;
+      --danger: #c0392b;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── ACCESSIBILITY BAR ── */
+    #access-bar {
+      background: var(--ink);
+      color: var(--white);
+      padding: 8px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+    #access-bar .left { display: flex; gap: 16px; align-items: center; }
+    #access-bar button {
+      background: none;
+      border: 1px solid rgba(255,255,255,0.3);
+      color: var(--white);
+      padding: 3px 10px;
+      border-radius: 2px;
+      cursor: pointer;
+      font-size: 11px;
+      font-family: 'DM Sans', sans-serif;
+      transition: background 0.2s;
+    }
+    #access-bar button:hover { background: rgba(255,255,255,0.1); }
+    #access-bar button.active { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+
+    .lang-switcher { display: flex; gap: 6px; }
+    .lang-btn { font-weight: 500; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--paper);
+      border-bottom: 1px solid var(--soft);
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .logo span { color: var(--accent); }
+
+    .nav-links { display: flex; gap: 32px; align-items: center; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--stone);
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--ink); }
+
+    .btn-submit-nav {
+      background: var(--ink);
+      color: var(--white) !important;
+      padding: 8px 20px;
+      border-radius: 2px;
+      font-size: 12px !important;
+      letter-spacing: 0.08em !important;
+      transition: background 0.2s !important;
+    }
+    .btn-submit-nav:hover { background: var(--accent) !important; color: var(--ink) !important; }
+
+    /* ── PAGES ── */
+    .page { display: none; animation: fadeIn 0.4s ease; }
+    .page.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ══════════════════════════════
+       HOME PAGE
+    ══════════════════════════════ */
+    .hero {
+      padding: 100px 40px 80px;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .hero-left {}
+    .hero-tag {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(38px, 5vw, 60px);
+      line-height: 1.1;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+    .hero h1 em { font-style: italic; color: var(--accent); }
+    .hero-desc {
+      color: var(--stone);
+      font-size: 15px;
+      line-height: 1.8;
+      max-width: 440px;
+      margin-bottom: 36px;
+    }
+    .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--ink);
+      color: var(--white);
+      padding: 13px 28px;
+      border: none;
+      border-radius: 2px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--accent); color: var(--ink); }
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      padding: 13px 28px;
+      border: 1px solid var(--ink);
+      border-radius: 2px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover { background: var(--ink); color: var(--white); }
+
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .hero-stat {
+      background: var(--white);
+      border: 1px solid var(--soft);
+      padding: 24px 28px;
+      border-radius: 4px;
+    }
+    .hero-stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .hero-stat-num span { color: var(--accent); }
+    .hero-stat-label { font-size: 12px; color: var(--stone); letter-spacing: 0.05em; margin-top: 4px; }
+
+    /* divider */
+    .section-divider {
+      border: none;
+      border-top: 1px solid var(--soft);
+      margin: 0 40px;
+    }
+
+    /* featured articles */
+    .section { padding: 60px 40px; max-width: 1100px; margin: 0 auto; }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 40px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 600;
+    }
+    .section-link {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .section-link:hover { text-decoration: underline; }
+
+    .articles-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 24px;
+    }
+    .article-card {
+      background: var(--white);
+      border: 1px solid var(--soft);
+      border-radius: 4px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .article-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.07); }
+    .article-card.featured { grid-row: span 2; }
+
+    .card-img {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: var(--soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .article-card.featured .card-img { aspect-ratio: 4/3; }
+    .card-img-placeholder {
+      font-size: 32px;
+      opacity: 0.3;
+    }
+
+    .card-body { padding: 20px; }
+    .card-tag {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      line-height: 1.3;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+    .article-card.featured .card-title { font-size: 22px; }
+    .card-excerpt {
+      font-size: 13px;
+      color: var(--stone);
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+    .card-meta {
+      font-size: 11px;
+      color: var(--stone);
+      letter-spacing: 0.04em;
+      display: flex;
+      gap: 12px;
+    }
+
+    /* categories strip */
+    .categories-strip {
+      background: var(--white);
+      border-top: 1px solid var(--soft);
+      border-bottom: 1px solid var(--soft);
+      padding: 0 40px;
+    }
+    .categories-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+    }
+    .cat-tab {
+      padding: 18px 28px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--stone);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: all 0.2s;
+      font-weight: 500;
+    }
+    .cat-tab:hover { color: var(--ink); }
+    .cat-tab.active { color: var(--ink); border-bottom-color: var(--accent); }
+
+    /* mission band */
+    .mission-band {
+      background: var(--ink);
+      color: var(--white);
+      padding: 80px 40px;
+      text-align: center;
+    }
+    .mission-band h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 4vw, 48px);
+      line-height: 1.2;
+      max-width: 700px;
+      margin: 0 auto 20px;
+    }
+    .mission-band h2 em { font-style: italic; color: var(--accent); }
+    .mission-band p {
+      color: rgba(255,255,255,0.6);
+      font-size: 15px;
+      max-width: 500px;
+      margin: 0 auto 36px;
+    }
+
+    /* ══════════════════════════════
+       ARTICLE READ PAGE
+    ══════════════════════════════ */
+    .article-page { max-width: 720px; margin: 0 auto; padding: 60px 40px 100px; }
+    .article-back {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--stone);
+      cursor: pointer;
+      margin-bottom: 40px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.2s;
+    }
+    .article-back:hover { color: var(--ink); }
+    .article-header-tag { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 16px; }
+    .article-h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(30px, 4vw, 46px);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    .article-byline {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 0;
+      border-top: 1px solid var(--soft);
+      border-bottom: 1px solid var(--soft);
+      margin-bottom: 40px;
+    }
+    .byline-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--soft);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+    }
+    .byline-info { flex: 1; }
+    .byline-name { font-size: 14px; font-weight: 500; }
+    .byline-detail { font-size: 12px; color: var(--stone); margin-top: 2px; }
+    .article-hero-img {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: var(--soft);
+      border-radius: 4px;
+      margin-bottom: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      opacity: 0.25;
+    }
+    .article-body { font-size: 16px; line-height: 1.85; color: #2a2a28; }
+    .article-body p { margin-bottom: 24px; }
+    .article-body h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      margin: 40px 0 16px;
+    }
+    .article-body blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 12px 24px;
+      margin: 32px 0;
+      color: var(--stone);
+      font-style: italic;
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+    }
+
+    /* ══════════════════════════════
+       SUBMIT PAGE
+    ══════════════════════════════ */
+    .submit-page { max-width: 680px; margin: 0 auto; padding: 60px 40px 100px; }
+    .submit-page h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      margin-bottom: 10px;
+    }
+    .submit-page .sub { color: var(--stone); font-size: 15px; margin-bottom: 48px; line-height: 1.7; }
+
+    .form-group { margin-bottom: 28px; }
+    label {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--stone);
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    input[type=text], input[type=email], select, textarea {
+      width: 100%;
+      background: var(--white);
+      border: 1px solid var(--soft);
+      border-radius: 2px;
+      padding: 12px 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    textarea { resize: vertical; min-height: 200px; line-height: 1.7; }
+    select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a8a82' stroke-width='1.5' fill='none'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; }
+
+    .form-note { font-size: 12px; color: var(--stone); margin-top: 8px; line-height: 1.6; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+    .checkbox-group { display: flex; align-items: flex-start; gap: 12px; }
+    .checkbox-group input[type=checkbox] { margin-top: 2px; accent-color: var(--accent); width: 16px; height: 16px; cursor: pointer; }
+    .checkbox-group span { font-size: 13px; color: var(--stone); line-height: 1.6; }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--ink);
+      color: var(--white);
+      border: none;
+      padding: 16px;
+      border-radius: 2px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: background 0.2s;
+    }
+    .submit-btn:hover { background: var(--accent); color: var(--ink); }
+
+    .submit-divider { border: none; border-top: 1px solid var(--soft); margin: 40px 0; }
+
+    /* ══════════════════════════════
+       ABOUT PAGE
+    ══════════════════════════════ */
+    .about-hero {
+      background: var(--ink);
+      color: var(--white);
+      padding: 100px 40px;
+      text-align: center;
+    }
+    .about-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 5vw, 64px);
+      line-height: 1.1;
+      max-width: 700px;
+      margin: 0 auto 24px;
+    }
+    .about-hero h1 em { font-style: italic; color: var(--accent); }
+    .about-hero p { color: rgba(255,255,255,0.65); font-size: 16px; max-width: 520px; margin: 0 auto; line-height: 1.8; }
+
+    .about-body { max-width: 800px; margin: 0 auto; padding: 80px 40px; }
+    .about-section { margin-bottom: 64px; }
+    .about-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+    .about-section p { color: var(--stone); font-size: 15px; line-height: 1.9; margin-bottom: 16px; }
+
+    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 32px; }
+    .value-card {
+      background: var(--white);
+      border: 1px solid var(--soft);
+      border-radius: 4px;
+      padding: 28px 24px;
+    }
+    .value-icon { font-size: 24px; margin-bottom: 12px; }
+    .value-title { font-weight: 600; font-size: 14px; margin-bottom: 8px; letter-spacing: 0.02em; }
+    .value-desc { font-size: 13px; color: var(--stone); line-height: 1.7; }
+
+    .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 32px; }
+    .team-card { text-align: center; }
+    .team-avatar {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: var(--soft);
+      margin: 0 auto 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+    }
+    .team-name { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+    .team-role { font-size: 12px; color: var(--stone); }
+
+    /* ══════════════════════════════
+       ACCESSIBILITY OVERLAY
+    ══════════════════════════════ */
+    #a11y-panel {
+      position: fixed;
+      top: 0; right: -360px;
+      width: 340px;
+      height: 100vh;
+      background: var(--white);
+      border-left: 1px solid var(--soft);
+      z-index: 999;
+      transition: right 0.3s ease;
+      overflow-y: auto;
+      box-shadow: -4px 0 24px rgba(0,0,0,0.08);
+    }
+    #a11y-panel.open { right: 0; }
+    .panel-header {
+      padding: 24px;
+      border-bottom: 1px solid var(--soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .panel-header h3 { font-size: 16px; font-weight: 600; }
+    .panel-close { background: none; border: none; font-size: 20px; cursor: pointer; color: var(--stone); }
+    .panel-body { padding: 24px; }
+    .panel-section { margin-bottom: 32px; }
+    .panel-section-title { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--stone); font-weight: 600; margin-bottom: 16px; }
+    .panel-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .panel-btn {
+      padding: 8px 14px;
+      border: 1px solid var(--soft);
+      background: var(--white);
+      border-radius: 2px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: var(--ink);
+    }
+    .panel-btn:hover, .panel-btn.active { background: var(--ink); color: var(--white); border-color: var(--ink); }
+
+    .toggle-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .toggle-label { font-size: 14px; }
+    .toggle {
+      width: 40px; height: 22px;
+      background: var(--soft);
+      border-radius: 11px;
+      position: relative;
+      cursor: pointer;
+      border: none;
+      transition: background 0.2s;
+    }
+    .toggle.on { background: var(--ink); }
+    .toggle::after {
+      content: '';
+      position: absolute;
+      width: 16px; height: 16px;
+      background: white;
+      border-radius: 50%;
+      top: 3px; left: 3px;
+      transition: left 0.2s;
+    }
+    .toggle.on::after { left: 21px; }
+
+    /* a11y states */
+    body.high-contrast {
+      --paper: #000;
+      --ink: #fff;
+      --stone: #ccc;
+      --soft: #333;
+      --white: #111;
+      --accent: #ffd700;
+    }
+    body.large-text { font-size: 19px; }
+    body.large-text .card-title { font-size: 20px; }
+    body.large-text .article-card.featured .card-title { font-size: 26px; }
+
+    /* overlay backdrop */
+    #overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.3);
+      z-index: 998;
+    }
+    #overlay.show { display: block; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,0.5);
+      padding: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+    footer .logo { color: var(--white); font-size: 18px; }
+    footer .logo span { color: var(--accent); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      #access-bar { padding: 8px 20px; }
+      .hero { grid-template-columns: 1fr; padding: 60px 20px; gap: 40px; }
+      .articles-grid { grid-template-columns: 1fr; }
+      .article-card.featured { grid-row: auto; }
+      .values-grid { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+      .form-row { grid-template-columns: 1fr; }
+      .section { padding: 40px 20px; }
+      footer { flex-direction: column; gap: 16px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ACCESSIBILITY BAR -->
+<div id="access-bar" role="navigation" aria-label="Thanh hỗ trợ">
+  <div class="left">
+    <span>🌸 Wildflowers</span>
+    <button onclick="toggleA11y()" aria-label="Mở tuỳ chọn trợ năng">♿ Trợ năng</button>
+    <button onclick="toggleContrast()" id="contrast-btn">◑ Tương phản cao</button>
+    <button onclick="toggleTextSize()" id="text-btn">Aa Cỡ chữ lớn</button>
+  </div>
+  <div class="lang-switcher">
+    <button class="lang-btn active" onclick="setLang('vi')">VI</button>
+    <button class="lang-btn" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('fr')">FR</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav role="navigation" aria-label="Điều hướng chính">
+  <a class="logo" onclick="showPage('home')" tabindex="0">Wild<span>flowers</span></a>
+  <div class="nav-links">
+    <a onclick="showPage('home')" class="active" id="nav-home">Trang chủ</a>
+    <a onclick="showPage('read')" id="nav-read">Bài viết</a>
+    <a onclick="showPage('about')" id="nav-about">Về chúng tôi</a>
+    <a onclick="showPage('submit')" class="btn-submit-nav" id="nav-submit">Nộp bài</a>
+  </div>
+</nav>
+
+<!-- OVERLAY -->
+<div id="overlay" onclick="closeA11y()"></div>
+
+<!-- A11Y PANEL -->
+<div id="a11y-panel" role="dialog" aria-label="Tuỳ chọn trợ năng" aria-modal="true">
+  <div class="panel-header">
+    <h3>Tuỳ chọn trợ năng</h3>
+    <button class="panel-close" onclick="closeA11y()" aria-label="Đóng">✕</button>
+  </div>
+  <div class="panel-body">
+    <div class="panel-section">
+      <div class="panel-section-title">Ngôn ngữ / Language</div>
+      <div class="panel-row">
+        <button class="panel-btn active" onclick="setLang('vi')">🇻🇳 Tiếng Việt</button>
+        <button class="panel-btn" onclick="setLang('en')">🇬🇧 English</button>
+        <button class="panel-btn" onclick="setLang('fr')">🇫🇷 Français</button>
+      </div>
+    </div>
+    <div class="panel-section">
+      <div class="panel-section-title">Hiển thị</div>
+      <div class="toggle-row">
+        <span class="toggle-label">Tương phản cao</span>
+        <button class="toggle" id="toggle-contrast" onclick="toggleContrast()" aria-pressed="false"></button>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Cỡ chữ lớn</span>
+        <button class="toggle" id="toggle-text" onclick="toggleTextSize()" aria-pressed="false"></button>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Giảm chuyển động</span>
+        <button class="toggle" id="toggle-motion" onclick="toggleMotion()" aria-pressed="false"></button>
+      </div>
+    </div>
+    <div class="panel-section">
+      <div class="panel-section-title">Cỡ chữ</div>
+      <div class="panel-row">
+        <button class="panel-btn" onclick="setFontSize(14)">Nhỏ</button>
+        <button class="panel-btn active" onclick="setFontSize(16)">Bình thường</button>
+        <button class="panel-btn" onclick="setFontSize(19)">Lớn</button>
+        <button class="panel-btn" onclick="setFontSize(22)">Rất lớn</button>
+      </div>
+    </div>
+    <div class="panel-section">
+      <div class="panel-section-title">Hỗ trợ thêm</div>
+      <p style="font-size:13px;color:var(--stone);line-height:1.7;">Nếu bạn cần hỗ trợ đặc biệt hoặc gặp khó khăn khi sử dụng trang web, hãy liên hệ với chúng tôi qua <strong>support@wildflowers.vn</strong></p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════
+     HOME PAGE
+════════════════════ -->
+<main id="page-home" class="page active">
+
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-tag">Nền tảng viết bởi giới trẻ nữ</div>
+      <h1>Tiếng nói của bạn<br><em>quan trọng.</em></h1>
+      <p class="hero-desc">Wildflowers là không gian để phụ nữ và giới trẻ nữ Việt Nam viết, trao đổi và bàn luận về các vấn đề xã hội — không bị dẫn dắt, không bị giới hạn.</p>
+      <div class="hero-cta">
+        <button class="btn-primary" onclick="showPage('read')">Đọc bài viết</button>
+        <button class="btn-outline" onclick="showPage('submit')">Nộp bài của bạn</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-stat">
+        <div class="hero-stat-num">30<span>.2%</span></div>
+        <div class="hero-stat-label">đại biểu Quốc hội là nữ tại Việt Nam (Khóa XV) — trong khi hầu hết vị trí lãnh đạo vẫn do nam giới nắm giữ.</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num"><span>→</span> Bắt đầu</div>
+        <div class="hero-stat-label">Chúng tôi tin thay đổi bắt đầu từ việc cho phụ nữ một nơi để nói — trước khi kỳ vọng họ được nghe.</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="section-divider"/>
+
+  <!-- categories -->
+  <div class="categories-strip">
+    <div class="categories-inner">
+      <div class="cat-tab active">Tất cả</div>
+      <div class="cat-tab">Xã hội</div>
+      <div class="cat-tab">Giáo dục</div>
+      <div class="cat-tab">Sức khỏe</div>
+      <div class="cat-tab">Văn hóa</div>
+      <div class="cat-tab">Môi trường</div>
+      <div class="cat-tab">Công nghệ</div>
+      <div class="cat-tab">Ý kiến</div>
+    </div>
+  </div>
+
+  <!-- featured -->
+  <div class="section">
+    <div class="section-header">
+      <h2 class="section-title">Bài viết nổi bật</h2>
+      <a class="section-link" onclick="showPage('read')">Xem tất cả →</a>
+    </div>
+    <div class="articles-grid">
+      <div class="article-card featured" onclick="showPage('read')">
+        <div class="card-img"><div class="card-img-placeholder">✦</div></div>
+        <div class="card-body">
+          <div class="card-tag">Xã hội · Nổi bật</div>
+          <div class="card-title">Khi phụ nữ lên tiếng: Tại sao tư duy phản biện là chìa khóa cho bình đẳng giới tại Việt Nam</div>
+          <div class="card-excerpt">Từ lớp học đến nghị trường, câu chuyện về những tiếng nói bị bỏ lỡ — và tại sao điều đó cần thay đổi ngay bây giờ.</div>
+          <div class="card-meta"><span>hoa_dai_99</span><span>·</span><span>Lớp 11, Hà Nội</span><span>·</span><span>8 phút đọc</span></div>
+        </div>
+      </div>
+      <div class="article-card" onclick="showPage('read')">
+        <div class="card-img" style="aspect-ratio:3/2"><div class="card-img-placeholder">◈</div></div>
+        <div class="card-body">
+          <div class="card-tag">Giáo dục</div>
+          <div class="card-title">Stereotype trong sách giáo khoa: Vô hình nhưng không vô hại</div>
+          <div class="card-meta"><span>Ẩn danh</span><span>·</span><span>5 phút đọc</span></div>
+        </div>
+      </div>
+      <div class="article-card" onclick="showPage('read')">
+        <div class="card-img" style="aspect-ratio:3/2"><div class="card-img-placeholder">◇</div></div>
+        <div class="card-body">
+          <div class="card-tag">Văn hóa</div>
+          <div class="card-title">Áp lực hôn nhân và câu hỏi mà ít ai dám hỏi ngược lại</div>
+          <div class="card-meta"><span>cánh_đồng_xanh</span><span>·</span><span>6 phút đọc</span></div>
+        </div>
+      </div>
+      <div class="article-card" onclick="showPage('read')">
+        <div class="card-img" style="aspect-ratio:3/2"><div class="card-img-placeholder">○</div></div>
+        <div class="card-body">
+          <div class="card-tag">Sức khỏe</div>
+          <div class="card-title">Nói về kinh nguyệt: Tại sao vẫn còn là taboo?</div>
+          <div class="card-meta"><span>Ẩn danh</span><span>·</span><span>4 phút đọc</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- mission band -->
+  <div class="mission-band">
+    <h2>Những bông hoa dại<br>không cần ai <em>cho phép</em> để nở.</h2>
+    <p>Wildflowers là nơi giới trẻ nữ Việt Nam tìm thấy tiếng nói của mình — và để thế giới lắng nghe.</p>
+    <button class="btn-primary" onclick="showPage('submit')" style="background:var(--accent);color:var(--ink);">Viết bài ngay</button>
+  </div>
+
+</main>
+
+<!-- ════════════════════
+     READ PAGE
+════════════════════ -->
+<main id="page-read" class="page">
+  <div class="article-page">
+    <div class="article-back" onclick="showPage('home')">← Quay lại trang chủ</div>
+    <div class="article-header-tag">Xã hội · Nổi bật</div>
+    <h1 class="article-h1">Khi phụ nữ lên tiếng: Tại sao tư duy phản biện là chìa khóa cho bình đẳng giới tại Việt Nam</h1>
+    <div class="article-byline">
+      <div class="byline-avatar">🌸</div>
+      <div class="byline-info">
+        <div class="byline-name">hoa_dai_99</div>
+        <div class="byline-detail">Bút danh · Hà Nội · 15/03/2025</div>
+      </div>
+      <div style="font-size:12px;color:var(--stone);">8 phút đọc</div>
+    </div>
+    <div class="article-hero-img">✦</div>
+    <div class="article-body">
+      <p>Trong một lớp học bình thường tại Việt Nam, khi giáo viên đặt câu hỏi mở, ai là người giơ tay đầu tiên? Theo quan sát của nhiều nghiên cứu về giáo dục giới tính, nam sinh thường trả lời to hơn, nhanh hơn — không phải vì họ biết nhiều hơn, mà vì họ đã được dạy rằng không gian đó thuộc về họ.</p>
+      <blockquote>"Trao cho phụ nữ một nơi để nói — trước khi kỳ vọng họ được nghe."</blockquote>
+      <p>Bình đẳng giới không chỉ là vấn đề chính sách hay số liệu. Nó bắt đầu từ những khoảnh khắc nhỏ: một câu hỏi không được đặt ra, một ý kiến bị ngắt lời, một giả định rằng "con gái không cần biết chuyện đó."</p>
+      <h2>Tiếng nói trong chính trị và ngoài đời thực</h2>
+      <p>Tỷ lệ 30,2% đại biểu Quốc hội là nữ tại khóa XV nghe có vẻ là tiến bộ — và so với mức trung bình toàn cầu 25,5%, con số này đúng là vượt trội. Nhưng ẩn sau đó là một thực tế: Việt Nam mới chỉ có một đời Chủ tịch Quốc hội là nữ, và phần lớn vị trí lãnh đạo thực quyền vẫn do nam giới nắm giữ.</p>
+      <p>Điều đó không phải ngẫu nhiên. Nó là kết quả tích lũy của nhiều thập kỷ định kiến — về việc ai được phép lãnh đạo, ai được phép có ý kiến, và ai được phép chiếm không gian.</p>
+      <h2>Tư duy phản biện như một hành động chính trị</h2>
+      <p>Khi một cô gái 16 tuổi học cách đặt câu hỏi về một bài báo, phân tích nguồn gốc thông tin, và tự tin bảo vệ quan điểm của mình — đó không chỉ là kỹ năng học thuật. Đó là hành động xây dựng quyền lực.</p>
+      <p>Wildflowers được tạo ra từ niềm tin đơn giản đó. Không phải để nói cho phụ nữ biết họ nên nghĩ gì — mà để tạo ra không gian để họ tự tìm ra điều đó, cùng nhau, công khai.</p>
+    </div>
+  </div>
+</main>
+
+<!-- ════════════════════
+     SUBMIT PAGE
+════════════════════ -->
+<main id="page-submit" class="page">
+  <div class="submit-page">
+    <h1>Nộp bài viết</h1>
+    <p class="sub">Wildflowers chào đón tất cả bài viết từ phụ nữ, nữ giới và các cá nhân thuộc cộng đồng LGBTQ+ có thiên hướng nữ giới. Không cần kinh nghiệm viết lách — chỉ cần bạn có điều muốn nói.</p>
+
+    <div class="form-group">
+      <label for="name">Bút danh / Tên hiển thị *</label>
+      <input type="text" id="name" placeholder="Bút danh bạn muốn dùng (không cần là tên thật)"/>
+      <div class="form-note">Đây là tên sẽ hiển thị công khai trên bài viết. Bạn có thể dùng bất kỳ tên hoặc biệt danh nào — thông tin thật của bạn sẽ không bao giờ được tiết lộ.</div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="email">Email liên hệ *</label>
+        <input type="email" id="email" placeholder="email@example.com"/>
+      </div>
+      <div class="form-group">
+        <label for="age">Độ tuổi</label>
+        <select id="age">
+          <option value="">-- Chọn --</option>
+          <option>Dưới 15 tuổi</option>
+          <option>15 – 18 tuổi</option>
+          <option>19 – 22 tuổi</option>
+          <option>23 – 30 tuổi</option>
+          <option>Trên 30 tuổi</option>
+          <option>Không muốn tiết lộ</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="category">Danh mục bài viết *</label>
+      <select id="category">
+        <option value="">-- Chọn danh mục --</option>
+        <option>Xã hội</option>
+        <option>Giáo dục</option>
+        <option>Sức khỏe</option>
+        <option>Văn hóa</option>
+        <option>Môi trường</option>
+        <option>Công nghệ</option>
+        <option>Ý kiến cá nhân</option>
+        <option>Khác</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="title">Tiêu đề bài viết *</label>
+      <input type="text" id="title" placeholder="Tiêu đề bài viết của bạn"/>
+    </div>
+
+    <div class="form-group">
+      <label for="content">Nội dung bài viết *</label>
+      <textarea id="content" placeholder="Viết bài của bạn tại đây. Không có định dạng cứng nhắc — hãy viết theo cách tự nhiên nhất với bạn."></textarea>
+      <div class="form-note">Tối thiểu 300 từ. Chúng tôi không chỉnh sửa quan điểm — chỉ hỗ trợ về mặt ngữ pháp và hành văn nếu bạn đồng ý.</div>
+    </div>
+
+    <hr class="submit-divider"/>
+
+    <div class="form-group">
+      <label>Quyền riêng tư</label>
+      <div class="checkbox-group" style="margin-bottom:12px;">
+        <input type="checkbox" id="anon"/>
+        <span><label for="anon" style="display:inline;text-transform:none;font-size:13px;letter-spacing:0;color:var(--stone);">Tôi muốn đăng bài hoàn toàn ẩn danh (hiển thị "Ẩn danh" thay vì bút danh)</label></span>
+      </div>
+      <div class="checkbox-group">
+        <input type="checkbox" id="consent"/>
+        <span><label for="consent" style="display:inline;text-transform:none;font-size:13px;letter-spacing:0;color:var(--stone);">Tôi đồng ý để Wildflowers đăng bài viết này trên nền tảng và hiểu rằng bài viết có thể được đọc công khai *</label></span>
+      </div>
+    </div>
+
+    <button class="submit-btn" onclick="handleSubmit()">Gửi bài viết →</button>
+  </div>
+</main>
+
+<!-- ════════════════════
+     ABOUT PAGE
+════════════════════ -->
+<main id="page-about" class="page">
+  <div class="about-hero">
+    <h1>Chúng tôi tin vào <em>tiếng nói</em><br>của bạn.</h1>
+    <p>Wildflowers là nền tảng độc lập, phi lợi nhuận — được tạo ra bởi học sinh, dành cho tất cả những ai tin rằng câu chuyện của phụ nữ xứng đáng được kể bởi chính họ.</p>
+  </div>
+
+  <div class="about-body">
+    <div class="about-section">
+      <h2>Tại sao Wildflowers tồn tại?</h2>
+      <p>Không phải vì phụ nữ yếu thế và cần được bảo vệ. Mà vì những vấn đề ảnh hưởng đến phụ nữ xứng đáng được chính phụ nữ bàn luận — trong một không gian đủ an toàn để nói thật, đủ cởi mở để bất đồng, và đủ đa dạng để không ai bị bỏ lại ngoài lề.</p>
+      <p>Chúng tôi nhận thấy rằng nữ giới tại Việt Nam — đặc biệt là giới trẻ — đang thiếu một nền tảng để hình thành quan điểm, rèn luyện tư duy phản biện và tự tin lên tiếng từ sớm. Wildflowers bắt đầu từ đó.</p>
+    </div>
+
+    <div class="about-section">
+      <h2>Giá trị cốt lõi</h2>
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-icon">◎</div>
+          <div class="value-title">Đa dạng quan điểm</div>
+          <div class="value-desc">Không có một narrative duy nhất. Người đọc tự chọn góc nhìn của mình — chúng tôi chỉ tạo ra không gian.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">◈</div>
+          <div class="value-title">An toàn & bảo mật</div>
+          <div class="value-desc">Người dùng có quyền ẩn danh. Thông tin cá nhân không bao giờ được chia sẻ với bên thứ ba.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">✦</div>
+          <div class="value-title">Tư duy phản biện</div>
+          <div class="value-desc">Mọi hoạt động nhằm kích thích suy nghĩ độc lập — không bắt ép theo bất kỳ trường phái nào.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-section">
+      <h2>Ai có thể tham gia?</h2>
+      <p>Wildflowers chào đón phụ nữ, nữ giới và các cá nhân thuộc cộng đồng LGBTQ+ có thiên hướng nữ giới làm <strong>người viết và người sáng tạo nội dung</strong>. Tuy nhiên, nội dung trên nền tảng hoàn toàn mở — bất kỳ ai cũng có thể đọc, học hỏi và tham gia thảo luận. Bởi vì phá vỡ định kiến cần được nhìn thấy từ nhiều phía.</p>
+    </div>
+
+    <div class="about-section">
+      <h2>Đội ngũ sáng lập</h2>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-avatar">🌸</div>
+          <div class="team-name">Thành viên A</div>
+          <div class="team-role">Trưởng dự án</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">🌿</div>
+          <div class="team-name">Thành viên B</div>
+          <div class="team-role">Biên tập nội dung</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">⚡</div>
+          <div class="team-name">Thành viên C</div>
+          <div class="team-role">Kỹ thuật & thiết kế</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">◎</div>
+          <div class="team-name">Thành viên D</div>
+          <div class="team-role">Truyền thông</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <a class="logo" onclick="showPage('home')" style="cursor:pointer;">Wild<span>flowers</span></a>
+  <span>© 2025 Wildflowers · Tất cả quyền được bảo lưu</span>
+  <span>support@wildflowers.vn</span>
+</footer>
+
+<script>
+  // ── PAGE ROUTING ──
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    const navEl = document.getElementById('nav-' + id);
+    if (navEl) navEl.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ── A11Y PANEL ──
+  function toggleA11y() {
+    document.getElementById('a11y-panel').classList.toggle('open');
+    document.getElementById('overlay').classList.toggle('show');
+  }
+  function closeA11y() {
+    document.getElementById('a11y-panel').classList.remove('open');
+    document.getElementById('overlay').classList.remove('show');
+  }
+
+  // ── CONTRAST ──
+  let contrastOn = false;
+  function toggleContrast() {
+    contrastOn = !contrastOn;
+    document.body.classList.toggle('high-contrast', contrastOn);
+    document.getElementById('toggle-contrast').classList.toggle('on', contrastOn);
+    document.getElementById('contrast-btn').classList.toggle('active', contrastOn);
+  }
+
+  // ── TEXT SIZE ──
+  let largeText = false;
+  function toggleTextSize() {
+    largeText = !largeText;
+    document.body.classList.toggle('large-text', largeText);
+    document.getElementById('toggle-text').classList.toggle('on', largeText);
+    document.getElementById('text-btn').classList.toggle('active', largeText);
+  }
+  function setFontSize(size) {
+    document.body.style.fontSize = size + 'px';
+    document.querySelectorAll('#a11y-panel .panel-btn').forEach(b => {
+      if (b.textContent.trim() === size + '' || b.onclick?.toString().includes(size)) b.classList.add('active');
+    });
+  }
+
+  // ── MOTION ──
+  let reduceMotion = false;
+  function toggleMotion() {
+    reduceMotion = !reduceMotion;
+    document.getElementById('toggle-motion').classList.toggle('on', reduceMotion);
+    if (reduceMotion) {
+      document.body.style.setProperty('--transition', 'none');
+      const style = document.createElement('style');
+      style.id = 'reduce-motion-style';
+      style.textContent = '*, *::before, *::after { animation: none !important; transition: none !important; }';
+      document.head.appendChild(style);
+    } else {
+      const el = document.getElementById('reduce-motion-style');
+      if (el) el.remove();
+    }
+  }
+
+  // ── LANGUAGE ──
+  function setLang(lang) {
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll(`[onclick="setLang('${lang}')"]`).forEach(b => b.classList.add('active'));
+    // placeholder — in real implementation, swap content
+    if (lang !== 'vi') {
+      alert(`Chức năng chuyển sang ${lang === 'en' ? 'tiếng Anh' : 'tiếng Pháp'} đang được phát triển.`);
+    }
+  }
+
+  // ── SUBMIT ──
+  function handleSubmit() {
+    const consent = document.getElementById('consent').checked;
+    if (!consent) { alert('Vui lòng đồng ý với điều khoản đăng bài trước khi gửi.'); return; }
+    const title = document.getElementById('title').value.trim();
+    const content = document.getElementById('content').value.trim();
+    if (!title || !content) { alert('Vui lòng điền tiêu đề và nội dung bài viết.'); return; }
+    alert('✦ Cảm ơn bạn đã gửi bài! Chúng tôi sẽ liên hệ trong vòng 3–5 ngày làm việc.');
+  }
+</script>
+</body>
+</html>
